@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    container_name: deliver-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    container_name: postgres-sql
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: deliverdb
+    ports:
+      - "5433:5432"  
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d deliverdb -h localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5  
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
