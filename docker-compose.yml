@@ -12,10 +12,10 @@ services:
 
   postgres:
     image: postgres:17
-    container_name: postgres-sql
+    container_name: postgres-d17
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: letmein
       POSTGRES_DB: deliverdb
     ports:
       - "5433:5432"  

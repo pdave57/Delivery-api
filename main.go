@@ -63,6 +63,7 @@ func main() {
 	// GET   /me          — view own profile
 	// PATCH /me          — update name / email / password
 	// POST  /me/photo    — upload personal photo (multipart, field: "photo")
+	
 	mux.HandleFunc("/me", middleware.Auth(func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:
@@ -83,6 +84,10 @@ func main() {
 			http.NotFound(w, r)
 		}
 	}))
+
+	// ─── User profile (any authenticated user) ───────────────────────────────
+	
+	mux.HandleFunc("/user/profile", authHandler.GetProfilehandler)
 
 	// ─── Rider ────────────────────────────────────────────────────────────────
 	// POST /orders                     — place order (auto-assigns nearest idle rider)

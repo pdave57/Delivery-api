@@ -37,6 +37,7 @@ type UserRepository interface {
 
 	// PhoneExists checks if phone number already exists
 	PhoneExists(phone string) (bool, error)
+
 }
 
 type userRepository struct {

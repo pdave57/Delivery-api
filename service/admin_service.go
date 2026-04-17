@@ -290,8 +290,8 @@ func (s *adminService) GetProfileByRole(userID uuid.UUID, role models.Role) (any
 			Name:         user.Name,
 			Email:        user.Email,
 			Phone:        user.Phone,
-			PhotoURL:     func() string { if userImage != nil { return userImage.PhotoURL } return "" }(),
-			ThumbnailURL: func() string { if userImage != nil { return userImage.ThumbnailURL } return "" }(),
+			PhotoURL:     func() string { if userImage != nil { return userImage.PhotoURL }; return "" }(),
+			ThumbnailURL: func() string { if userImage != nil { return userImage.ThumbnailURL }; return "" }(),
 			CreatedAt:    user.CreatedAt,
 			UpdatedAt:    user.UpdatedAt,
 		}

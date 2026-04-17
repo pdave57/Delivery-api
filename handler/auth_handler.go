@@ -3,6 +3,7 @@ package handler
 import (
 	"bytes"
 	"deliver-api/dtos"
+	"deliver-api/middleware"
 	"deliver-api/service"
 	"deliver-api/utils"
 	"encoding/json"
@@ -144,5 +145,35 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 			"token": token,
 			"user":  user.ToSafeResponse(),
 		},
+	})
+
+	
+}
+
+// GetProfilehandler handles fetching user profile
+// GET /user/profile
+func (h *AuthHandler) GetProfilehandler(w http.ResponseWriter, r *http.Request) {
+	userID, ok := middleware.GetUserID(r)
+	if !ok {
+		utils.JSON(w, http.StatusUnauthorized, utils.ApiResponse{
+			Success: false,
+			Message: "unauthorized",
+		})
+		return
+	}
+
+	user, err := h.Service.GetUserByID(userID)
+	if err != nil {
+		utils.JSON(w, http.StatusUnauthorized, utils.ApiResponse{
+			Success: false,
+			Message: err.Error(),
+		})
+		return
+	}
+
+	utils.JSON(w, http.StatusOK, utils.ApiResponse{
+		Success: true,
+		Message: "Profile fetched successfully",
+		Data:    user.ToSafeResponse(),
 	})
 }

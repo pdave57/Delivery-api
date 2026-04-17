@@ -17,9 +17,8 @@ FROM debian:bookworm-slim
 
 WORKDIR /root/
 
-# Copy binary and .env from builder
+# Copy binary from builder
 COPY --from=builder /app/main .
-COPY --from=builder /app/.env .
 
 EXPOSE 8000
 
